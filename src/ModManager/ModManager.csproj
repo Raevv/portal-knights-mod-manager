@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>PortalKnightsModManager</AssemblyName>
+    <RootNamespace>PkModManager</RootNamespace>
+    <AssemblyTitle>Portal Knights Mod Manager</AssemblyTitle>
+    <Product>Portal Knights Mod Manager</Product>
+    <Description>Installs and manages mods for Portal Knights. Unofficial.</Description>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- One portable exe: no config file and no other file next to it. -->
+    <DebugType>none</DebugType>
+    <GenerateSupportedRuntime>false</GenerateSupportedRuntime>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\ModManager.Core\*.cs" LinkBase="Core" />
+    <Resource Include="app.ico" />
+    <!-- Filled by scripts\get-mods.ps1. It is what the app uses without internet. -->
+    <EmbeddedResource Include="BuiltIn\*.json;BuiltIn\*.zip" LogicalName="BuiltIn/%(Filename)%(Extension)" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Runtime.Serialization" />
+  </ItemGroup>
+  <Target Name="CheckBuiltIn" BeforeTargets="BeforeBuild">
+    <Error Condition="!Exists('BuiltIn\mods.json')" Text="The mods are missing. Run scripts\get-mods.ps1 first." />
+  </Target>
+</Project>
